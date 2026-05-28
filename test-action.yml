@@ -1,0 +1,26 @@
+name: Test Local Action
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      who-to-greet:
+        description: 'Who to greet in the log'
+        required: true
+        default: 'World'
+        type: string
+
+jobs:
+  test-action:
+    name: Run Hello World Action
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Run Local Action
+        uses: ./ # This tells GitHub to run the action defined in the root action.yml
+        with:
+          who-to-greet: ${{ github.event.inputs.who-to-greet || 'Sagiv' }}
